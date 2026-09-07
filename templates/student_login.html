@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center align-items-center">
+
+        <div class="col-lg-5">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header text-center text-white py-4"
+                style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
+
+                    <i class="bi bi-person-circle display-3"></i>
+
+                    <h2 class="fw-bold mt-2">
+
+                        Student Login
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        Welcome back! Sign in to continue.
+
+                    </p>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form action="/student_login" method="POST">
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                <i class="bi bi-envelope-fill text-primary"></i>
+
+                                College Email
+
+                            </label>
+
+                            <input
+                            type="email"
+                            class="form-control form-control-lg"
+                            name="email"
+                            placeholder="Enter College Email"
+                            required>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label class="form-label fw-bold">
+
+                                <i class="bi bi-lock-fill text-primary"></i>
+
+                                Password
+
+                            </label>
+
+                            <div class="input-group">
+
+                                <input
+                                type="password"
+                                class="form-control form-control-lg"
+                                id="password"
+                                name="password"
+                                placeholder="Enter Password"
+                                required>
+
+                                <button
+                                class="btn btn-outline-secondary"
+                                type="button"
+                                onclick="togglePassword()">
+
+                                    <i class="bi bi-eye-fill"></i>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                        type="submit"
+                        class="btn btn-primary btn-lg w-100">
+
+                            <i class="bi bi-box-arrow-in-right"></i>
+
+                            Login
+
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <p class="text-center">
+
+                        Don't have an account?
+
+                        <a href="/student_register"
+                        class="fw-bold text-decoration-none">
+
+                            Register Here
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function togglePassword(){
+
+var x=document.getElementById("password");
+
+if(x.type==="password"){
+
+x.type="text";
+
+}else{
+
+x.type="password";
+
+}
+
+}
+
+</script>
+
+{% endblock %}

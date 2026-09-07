@@ -1,0 +1,263 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Welcome Section -->
+
+    <div class="bg-primary text-white rounded-4 p-4 shadow mb-4">
+
+        <h1 class="fw-bold">
+            Welcome back, {{ student_name }} 👋
+        </h1>
+
+        <p class="mb-0 fs-5">
+            Manage your campus events, registrations and activities from one place.
+        </p>
+
+    </div>
+
+    <!-- Statistics -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow-lg border-0 text-center p-4 h-100">
+
+                <i class="bi bi-people-fill text-primary display-4"></i>
+
+                <h5 class="mt-3">Total Students</h5>
+
+                <h2 class="fw-bold text-primary">
+                    {{ total_students }}
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow-lg border-0 text-center p-4 h-100">
+
+                <i class="bi bi-calendar-event-fill text-success display-4"></i>
+
+                <h5 class="mt-3">Total Events</h5>
+
+                <h2 class="fw-bold text-success">
+                    {{ total_events }}
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow-lg border-0 text-center p-4 h-100">
+
+                <i class="bi bi-person-check-fill text-warning display-4"></i>
+
+                <h5 class="mt-3">Registrations</h5>
+
+                <h2 class="fw-bold text-warning">
+                    {{ total_registrations }}
+                </h2>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow-lg border-0 text-center p-4 h-100">
+
+                <i class="bi bi-award-fill text-danger display-4"></i>
+
+                <h5 class="mt-3">Completed Events</h5>
+
+                <h2 class="fw-bold text-danger">
+                    {{ completed_events }}
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="card shadow-lg border-0 mt-5">
+
+        <div class="card-body">
+
+            <h4 class="fw-bold mb-4">
+
+                <i class="bi bi-lightning-charge-fill text-warning"></i>
+
+                Quick Actions
+
+            </h4>
+
+            {% if session.get("admin") %}
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <a href="/events" class="btn btn-primary btn-lg">
+                    <i class="bi bi-calendar-event"></i>
+                    View Events
+                </a>
+
+                <a href="/add_event" class="btn btn-warning btn-lg">
+                    <i class="bi bi-plus-circle-fill"></i>
+                    Add Event
+                </a>
+
+                <a href="/view_registrations" class="btn btn-info btn-lg">
+                    <i class="bi bi-clipboard-data-fill"></i>
+                    Registrations
+                </a>
+
+                <a href="/logout" class="btn btn-danger btn-lg">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </a>
+
+            </div>
+
+            {% elif session.get("student_id") %}
+
+            <div class="d-flex flex-wrap gap-3">
+
+                <a href="/events" class="btn btn-primary btn-lg">
+                    <i class="bi bi-calendar-event"></i>
+                    View Events
+                </a>
+
+                <a href="/my_events" class="btn btn-success btn-lg">
+                    <i class="bi bi-bookmark-check-fill"></i>
+                    My Events
+                </a>
+
+                <a href="/profile" class="btn btn-secondary btn-lg">
+                    <i class="bi bi-person-circle"></i>
+                    My Profile
+                </a>
+
+                <a href="/logout" class="btn btn-danger btn-lg">
+                    <i class="bi bi-box-arrow-right"></i>
+                    Logout
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <!-- Analytics -->
+
+    <div class="card shadow-lg border-0 mt-5">
+
+        <div class="card-body">
+
+            <h3 class="text-center fw-bold mb-4">
+
+                <i class="bi bi-bar-chart-fill text-primary"></i>
+
+                Dashboard Analytics
+
+            </h3>
+
+            <canvas id="dashboardChart" height="100"></canvas>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const ctx = document.getElementById('dashboardChart');
+
+new Chart(ctx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+
+            'Students',
+
+            'Events',
+
+            'Registrations',
+
+            'Completed'
+
+        ],
+
+        datasets: [{
+
+            label: 'CampusConnect Statistics',
+
+            data: [
+
+                {{ total_students }},
+
+                {{ total_events }},
+
+                {{ total_registrations }},
+
+                {{ completed_events }}
+
+            ],
+
+            backgroundColor: [
+
+                '#0d6efd',
+
+                '#198754',
+
+                '#ffc107',
+
+                '#dc3545'
+
+            ],
+
+            borderRadius: 10
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+
+                display: false
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header text-center text-white py-4"
+                style="background:linear-gradient(135deg,#16a34a,#15803d);">
+
+                    <i class="bi bi-person-plus-fill display-3"></i>
+
+                    <h2 class="fw-bold mt-2">
+
+                        Student Registration
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        Create your CampusConnect account
+
+                    </p>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form action="/student_register" method="POST">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-person-fill text-success"></i>
+                                    Full Name
+                                </label>
+
+                                <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                name="full_name"
+                                placeholder="Enter Full Name"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-credit-card-2-front-fill text-success"></i>
+                                    Register Number
+                                </label>
+
+                                <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                name="register_number"
+                                placeholder="Register Number"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-envelope-fill text-success"></i>
+                                    College Email
+                                </label>
+
+                                <input
+                                type="email"
+                                class="form-control form-control-lg"
+                                name="email"
+                                placeholder="College Email"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-building text-success"></i>
+                                    Department
+                                </label>
+
+                                <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                name="department"
+                                placeholder="Department"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-mortarboard-fill text-success"></i>
+                                    Year
+                                </label>
+
+                                <input
+                                type="number"
+                                class="form-control form-control-lg"
+                                name="year"
+                                min="1"
+                                max="4"
+                                placeholder="1 - 4"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-telephone-fill text-success"></i>
+                                    Mobile Number
+                                </label>
+
+                                <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                name="mobile"
+                                placeholder="Mobile Number"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-lock-fill text-success"></i>
+                                    Password
+                                </label>
+
+                                <input
+                                type="password"
+                                class="form-control form-control-lg"
+                                id="password"
+                                name="password"
+                                placeholder="Create Password"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+                                    <i class="bi bi-shield-lock-fill text-success"></i>
+                                    Confirm Password
+                                </label>
+
+                                <input
+                                type="password"
+                                class="form-control form-control-lg"
+                                id="confirm_password"
+                                name="confirm_password"
+                                placeholder="Confirm Password"
+                                required>
+
+                            </div>
+
+                        </div>
+
+                        <button
+                        type="submit"
+                        class="btn btn-success btn-lg w-100">
+
+                            <i class="bi bi-person-check-fill"></i>
+
+                            Create Account
+
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <p class="text-center mb-0">
+
+                        Already have an account?
+
+                        <a href="/student_login"
+                        class="fw-bold text-decoration-none">
+
+                            Login Here
+
+                        </a>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

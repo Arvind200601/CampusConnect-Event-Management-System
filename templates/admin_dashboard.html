@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <h2 class="mb-4">
+        Welcome, Administrator
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow text-center p-4">
+
+                <h5>Total Students</h5>
+
+                <h1 class="text-primary">
+                    {{ total_students }}
+                </h1>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow text-center p-4">
+
+                <h5>Total Events</h5>
+
+                <h1 class="text-success">
+                    {{ total_events }}
+                </h1>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow text-center p-4">
+
+                <h5>Registrations</h5>
+
+                <h1 class="text-warning">
+                    {{ total_registrations }}
+                </h1>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="card shadow text-center p-4">
+
+                <h5>Completed Events</h5>
+
+                <h1 class="text-danger">
+                    {{ completed_events }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <hr class="my-5">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="card shadow p-4 text-center">
+
+                <h4>Add New Event</h4>
+
+                <p>Create symposiums, workshops and hackathons.</p>
+
+                <a href="/add_event" class="btn btn-warning">
+                    Add Event
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow p-4 text-center">
+
+                <h4>Manage Events</h4>
+
+                <p>Edit or delete existing events.</p>
+
+                <a href="/events" class="btn btn-primary">
+                    Manage Events
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="card shadow p-4 text-center">
+
+                <h4>Registrations</h4>
+
+                <p>View all registered students.</p>
+
+                <a href="/view_registrations" class="btn btn-success">
+                    View Registrations
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="text-center mt-5">
+
+        <a href="/logout" class="btn btn-danger btn-lg">
+            Logout
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

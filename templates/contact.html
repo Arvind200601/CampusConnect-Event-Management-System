@@ -1,0 +1,710 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.hero-contact{
+background:linear-gradient(135deg,#0d6efd,#6610f2);
+color:white;
+border-radius:25px;
+padding:70px;
+overflow:hidden;
+margin-bottom:60px;
+}
+
+.hero-contact h1{
+font-size:55px;
+font-weight:800;
+}
+
+.hero-contact p{
+font-size:20px;
+opacity:.95;
+}
+
+.contact-card{
+border:none;
+border-radius:20px;
+padding:30px;
+text-align:center;
+box-shadow:0 8px 25px rgba(0,0,0,.12);
+transition:.35s;
+height:100%;
+background:white;
+}
+
+.contact-card:hover{
+transform:translateY(-10px);
+box-shadow:0 18px 35px rgba(0,0,0,.18);
+}
+
+.contact-card i{
+font-size:45px;
+margin-bottom:18px;
+color:#0d6efd;
+}
+
+.section-title{
+font-size:40px;
+font-weight:bold;
+text-align:center;
+margin-bottom:45px;
+}
+
+.contact-form{
+background:white;
+padding:40px;
+border-radius:20px;
+box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+
+.form-control{
+border-radius:10px;
+padding:12px;
+}
+
+textarea{
+resize:none;
+}
+
+.send-btn{
+padding:12px;
+font-size:18px;
+font-weight:bold;
+border-radius:10px;
+}
+
+</style>
+
+<div class="container-fluid">
+
+<div class="hero-contact">
+
+<div class="row align-items-center">
+
+<div class="col-lg-7">
+
+<h1>Contact CampusConnect</h1>
+
+<p class="mt-4">
+
+Need assistance with student registration, event management,
+technical support or symposium information?
+
+Our CampusConnect team is always ready to help.
+
+</p>
+
+<a href="/events" class="btn btn-warning btn-lg mt-3">
+
+Browse Events
+
+</a>
+
+<a href="/student_login" class="btn btn-light btn-lg mt-3 ms-2">
+
+Student Login
+
+</a>
+
+</div>
+
+<div class="col-lg-5 text-center">
+
+<i class="bi bi-headset"
+style="font-size:220px;color:white;"></i>
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<h2 class="section-title">
+
+Get In Touch
+
+</h2>
+
+<div class="row g-4 mb-5">
+
+<div class="col-lg-3">
+
+<div class="contact-card">
+
+<i class="bi bi-geo-alt-fill"></i>
+
+<h4>Campus</h4>
+
+<p>
+
+Chennai Institute of Technology
+
+<br>
+
+Sarathy Nagar
+
+<br>
+
+Kundrathur
+
+<br>
+
+Chennai - 600069
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="col-lg-3">
+
+<div class="contact-card">
+
+<i class="bi bi-telephone-fill"></i>
+
+<h4>Phone</h4>
+
+<p>
+
++91 7904746759
+
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="col-lg-3">
+
+<div class="contact-card">
+
+<i class="bi bi-envelope-fill"></i>
+
+<h4>Email</h4>
+
+<p>
+
+support@campusconnect.com
+
+</p>
+
+
+</div>
+
+</div>
+<div class="col-lg-3">
+
+<div class="contact-card">
+
+<i class="bi bi-headset"></i>
+
+<h4>
+
+Support
+
+</h4>
+
+<p>
+
+Technical Help
+
+<br>
+
+Student Queries
+
+<br>
+
+Event Assistance
+
+</p>
+
+</div>
+
+</div>
+</div><div class="container mb-5">
+
+<div class="alert alert-primary text-center p-5 shadow rounded-4">
+
+<h2>
+
+<i class="bi bi-headset"></i>
+
+Need Assistance?
+
+</h2>
+
+<p class="lead mt-3">
+
+Our CampusConnect support team is available to help students with
+event registration, technical issues, symposium information,
+and account-related queries.
+
+</p>
+
+<a href="mailto:support@campusconnect.com?subject=CampusConnect%20Support"
+class="btn btn-primary btn-lg mt-3">
+
+<i class="bi bi-envelope-fill"></i>
+
+Email Support
+
+</a>
+
+</div>
+
+
+<!-- WHY CONTACT US -->
+
+<div class="container mt-5">
+
+    <h2 class="section-title">
+
+        Why Contact CampusConnect?
+
+    </h2>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3">
+
+            <div class="contact-card">
+
+                <i class="bi bi-person-workspace"></i>
+
+                <h4>Student Support</h4>
+
+                <p>
+
+                    Assistance with registration, login issues,
+                    event participation and student accounts.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="contact-card">
+
+                <i class="bi bi-calendar-event-fill"></i>
+
+                <h4>Event Queries</h4>
+
+                <p>
+
+                    Get information about workshops,
+                    hackathons, symposiums and seminars.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="contact-card">
+
+                <i class="bi bi-shield-check"></i>
+
+                <h4>Technical Support</h4>
+
+                <p>
+
+                    Facing website problems?
+                    Our technical team is ready to help.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3">
+
+            <div class="contact-card">
+
+                <i class="bi bi-award-fill"></i>
+
+                <h4>Administration</h4>
+
+                <p>
+
+                    Contact organizers regarding approvals,
+                    event scheduling and administration.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FAQ -->
+
+<div class="container mt-5">
+
+<h2 class="section-title">
+
+Frequently Asked Questions
+
+</h2>
+
+<div class="accordion shadow" id="faqAccordion">
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button
+class="accordion-button"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#q1">
+
+How do I register for an event?
+
+</button>
+
+</h2>
+
+<div id="q1"
+class="accordion-collapse collapse show">
+
+<div class="accordion-body">
+
+Login using your student account,
+open the Events page and click
+<b>Register</b> for the desired event.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button
+class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#q2">
+
+Can I register for multiple events?
+
+</button>
+
+</h2>
+
+<div id="q2"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Yes.
+Students may participate in multiple
+technical and non-technical events.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button
+class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#q3">
+
+I forgot my password.
+
+</button>
+
+</h2>
+
+<div id="q3"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Please contact the administrator
+or CampusConnect support team
+for assistance.
+
+</div>
+
+</div>
+
+</div>
+
+<div class="accordion-item">
+
+<h2 class="accordion-header">
+
+<button
+class="accordion-button collapsed"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#q4">
+
+Who can create events?
+
+</button>
+
+</h2>
+
+<div id="q4"
+class="accordion-collapse collapse">
+
+<div class="accordion-body">
+
+Only administrators have permission
+to create, edit and delete events.
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- GOOGLE MAP -->
+
+<div class="container mt-5">
+
+<h2 class="section-title">
+
+Visit Our Campus
+
+</h2>
+
+<div class="shadow rounded overflow-hidden">
+
+<iframe
+
+src="https://www.google.com/maps?q=Chennai+Institute+of+Technology&output=embed"
+
+width="100%"
+
+height="450"
+
+style="border:0;"
+
+loading="lazy">
+
+</iframe>
+
+</div>
+
+</div>
+
+
+<!-- SOCIAL -->
+
+<div class="container mt-5">
+
+<h2 class="section-title">
+
+Connect With Us
+
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<a href="https://github.com/Arvind200601"
+target="_blank"
+class="text-decoration-none">
+
+<div class="contact-card">
+
+<i class="bi bi-github"></i>
+
+<h4>GitHub</h4>
+
+<p>
+
+github.com/Arvind200601
+
+</p>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<a href="https://www.linkedin.com/in/arvind-kartikeyan-s-/"
+target="_blank"
+class="text-decoration-none">
+
+<div class="contact-card">
+
+<i class="bi bi-linkedin"></i>
+
+<h4>LinkedIn</h4>
+
+<p>
+
+Connect Professionally
+
+</p>
+
+</div>
+
+</a>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="contact-card">
+
+<i class="bi bi-envelope-fill"></i>
+
+<h4>Project Email</h4>
+
+<p>
+
+support@campusconnect.com
+
+</p>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="contact-card">
+
+<i class="bi bi-person-circle"></i>
+
+<h4>Developer</h4>
+
+<p>
+
+Arvind Kartikeyan S
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+<!-- CALL TO ACTION -->
+
+<div class="container mt-5 mb-5">
+
+    <div class="p-5 rounded-4 text-center text-white"
+         style="background:linear-gradient(135deg,#0d6efd,#6610f2);">
+
+        <h1 class="fw-bold mb-3">
+
+            Ready to Join CampusConnect?
+
+        </h1>
+
+        <p class="lead">
+
+            Register today and participate in exciting workshops,
+            hackathons, symposiums and technical events happening
+            across the campus.
+
+        </p>
+
+        <div class="mt-4">
+
+            <a href="/student_register"
+               class="btn btn-warning btn-lg me-3">
+
+                <i class="bi bi-person-plus-fill"></i>
+
+                Register Now
+
+            </a>
+
+            <a href="/events"
+               class="btn btn-light btn-lg">
+
+                <i class="bi bi-calendar-event-fill"></i>
+
+                Browse Events
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- FOOTER MESSAGE -->
+
+<div class="container mb-5">
+
+<div class="text-center">
+
+<h4 class="fw-bold text-primary">
+
+CampusConnect
+
+</h4>
+
+<p class="text-muted">
+
+Smart Campus Event & Symposium Management System
+
+</p>
+
+<p class="text-secondary">
+
+Developed by
+
+<b>
+
+Arvind Kartikeyan S
+
+</b>
+
+</p>
+
+</div>
+
+</div>
+
+{% endblock %}

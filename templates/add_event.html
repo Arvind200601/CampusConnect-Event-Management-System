@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid mt-5">
+
+<div class="row justify-content-center">
+
+<div class="col-lg-8">
+
+<div class="card shadow-lg border-0">
+
+<div class="card-header text-white text-center py-4"
+style="background:linear-gradient(135deg,#2563eb,#1d4ed8);">
+
+<h2 class="fw-bold">
+
+<i class="bi bi-calendar-plus-fill"></i>
+
+Create New Event
+
+</h2>
+
+<p class="mb-0">
+
+Add a new campus event for students.
+
+</p>
+
+</div>
+
+<div class="card-body p-5">
+
+<form action="/add_event" method="POST">
+
+<div class="row">
+
+<div class="col-md-6 mb-4">
+
+<label class="form-label fw-bold">
+
+<i class="bi bi-pencil-square"></i>
+
+Event Name
+
+</label>
+
+<input
+type="text"
+name="event_name"
+class="form-control form-control-lg"
+placeholder="Enter Event Name"
+required>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label class="form-label fw-bold">
+
+<i class="bi bi-tags-fill"></i>
+
+Event Type
+
+</label>
+
+<select
+name="event_type"
+class="form-select form-select-lg"
+required>
+
+<option value="">Choose Event Type</option>
+
+<option>Symposium</option>
+
+<option>Workshop</option>
+
+<option>Hackathon</option>
+
+<option>Seminar</option>
+
+<option>Technical</option>
+
+<option>Non-Technical</option>
+
+</select>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label class="form-label fw-bold">
+
+<i class="bi bi-calendar-date-fill"></i>
+
+Event Date
+
+</label>
+
+<input
+type="date"
+name="event_date"
+class="form-control form-control-lg"
+required>
+
+</div>
+
+<div class="col-md-6 mb-4">
+
+<label class="form-label fw-bold">
+
+<i class="bi bi-geo-alt-fill"></i>
+
+Venue
+
+</label>
+
+<input
+type="text"
+name="venue"
+class="form-control form-control-lg"
+placeholder="Enter Venue"
+required>
+
+</div>
+
+<div class="col-12 mb-4">
+
+<label class="form-label fw-bold">
+
+<i class="bi bi-card-text"></i>
+
+Event Description
+
+</label>
+
+<textarea
+name="description"
+class="form-control"
+rows="5"
+placeholder="Write a detailed description about the event..."
+required></textarea>
+
+</div>
+
+</div>
+
+<div class="text-center mt-4">
+
+<button
+type="submit"
+class="btn btn-primary btn-lg px-5 me-3">
+
+<i class="bi bi-check-circle-fill"></i>
+
+Create Event
+
+</button>
+
+<a href="/admin_dashboard"
+class="btn btn-secondary btn-lg px-5">
+
+<i class="bi bi-arrow-left-circle-fill"></i>
+
+Back
+
+</a>
+
+</div>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

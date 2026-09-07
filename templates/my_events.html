@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-success text-white py-4">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap">
+
+                <div>
+
+                    <h2 class="mb-1">
+                        🎓 My Registered Events
+                    </h2>
+
+                    <small>
+                        Events you have successfully registered for
+                    </small>
+
+                </div>
+
+                <div class="text-end">
+
+                    <h3 class="mb-0">
+                        {{ events|length }}
+                    </h3>
+
+                    <small>Total Registered</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="card-body p-4">
+
+            {% if events %}
+
+            <div class="table-responsive">
+
+                <table class="table table-hover table-striped align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+                            <th>Event Name</th>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Venue</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% for event in events %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td>
+                            <strong class="text-primary">
+                                {{ event[0] }}
+                            </strong>
+                        </td>
+
+                        <td>
+                            <span class="badge bg-primary">
+                                {{ event[1] }}
+                            </span>
+                        </td>
+
+                        <td>{{ event[2] }}</td>
+
+                        <td>{{ event[3] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            {% else %}
+
+            <div class="text-center py-5">
+
+                <h2>📅</h2>
+
+                <h4 class="mt-3">
+                    No Registered Events
+                </h4>
+
+                <p class="text-muted">
+                    You haven't registered for any events yet.
+                </p>
+
+                <a href="/events" class="btn btn-primary btn-lg">
+
+                    Browse Events
+
+                </a>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+        <div class="card-footer text-end bg-light">
+
+            <a href="/events" class="btn btn-success">
+
+                Browse More Events
+
+            </a>
+
+            <a href="/dashboard" class="btn btn-primary">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

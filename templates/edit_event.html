@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="card shadow-lg border-0">
+
+                <div class="card-header text-white text-center py-4"
+                style="background:linear-gradient(135deg,#f59e0b,#d97706);">
+
+                    <h2 class="fw-bold">
+
+                        <i class="bi bi-pencil-square"></i>
+
+                        Edit Event
+
+                    </h2>
+
+                    <p class="mb-0">
+
+                        Update the event details.
+
+                    </p>
+
+                </div>
+
+                <div class="card-body p-5">
+
+                    <form action="/edit_event/{{ event[0] }}" method="POST">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+
+                                    <i class="bi bi-card-text"></i>
+
+                                    Event Name
+
+                                </label>
+
+                                <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                name="event_name"
+                                value="{{ event[1] }}"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+
+                                    <i class="bi bi-tags-fill"></i>
+
+                                    Event Type
+
+                                </label>
+
+                                <select
+                                class="form-select form-select-lg"
+                                name="event_type"
+                                required>
+
+                                    <option {% if event[2]=='Symposium' %}selected{% endif %}>Symposium</option>
+
+                                    <option {% if event[2]=='Workshop' %}selected{% endif %}>Workshop</option>
+
+                                    <option {% if event[2]=='Hackathon' %}selected{% endif %}>Hackathon</option>
+
+                                    <option {% if event[2]=='Seminar' %}selected{% endif %}>Seminar</option>
+
+                                    <option {% if event[2]=='Technical' %}selected{% endif %}>Technical</option>
+
+                                    <option {% if event[2]=='Non-Technical' %}selected{% endif %}>Non-Technical</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+
+                                    <i class="bi bi-calendar-date-fill"></i>
+
+                                    Event Date
+
+                                </label>
+
+                                <input
+                                type="date"
+                                class="form-control form-control-lg"
+                                name="event_date"
+                                value="{{ event[3] }}"
+                                required>
+
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+
+                                <label class="form-label fw-bold">
+
+                                    <i class="bi bi-geo-alt-fill"></i>
+
+                                    Venue
+
+                                </label>
+
+                                <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                name="venue"
+                                value="{{ event[4] }}"
+                                required>
+
+                            </div>
+
+                            <div class="col-12 mb-4">
+
+                                <label class="form-label fw-bold">
+
+                                    <i class="bi bi-file-text-fill"></i>
+
+                                    Description
+
+                                </label>
+
+                                <textarea
+                                class="form-control"
+                                rows="5"
+                                name="description"
+                                required>{{ event[5] }}</textarea>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-center mt-4">
+
+                            <button
+                            type="submit"
+                            class="btn btn-warning btn-lg px-5 me-3">
+
+                                <i class="bi bi-save-fill"></i>
+
+                                Update Event
+
+                            </button>
+
+                            <a href="/events"
+                            class="btn btn-secondary btn-lg px-5">
+
+                                <i class="bi bi-arrow-left-circle-fill"></i>
+
+                                Cancel
+
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

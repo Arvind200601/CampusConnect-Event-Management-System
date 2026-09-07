@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid mt-4">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header text-white py-4"
+        style="background:linear-gradient(135deg,#0d6efd,#2563eb);">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h2 class="fw-bold mb-1">
+
+                        <i class="bi bi-people-fill"></i>
+
+                        Event Registrations
+
+                    </h2>
+
+                    <p class="mb-0">
+                        Students registered for campus events
+                    </p>
+
+                </div>
+
+                <span class="badge bg-light text-dark fs-5">
+
+                    Total :
+                    {{ registrations|length }}
+
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>#</th>
+
+                            <th>Student Name</th>
+
+                            <th>Register Number</th>
+
+                            <th>Event</th>
+
+                            <th>Registration Date</th>
+
+                            <th>Status</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for row in registrations %}
+
+                        <tr>
+
+                            <td>
+
+                                {{ loop.index }}
+
+                            </td>
+
+                            <td>
+
+                                <i class="bi bi-person-circle text-primary"></i>
+
+                                <strong>{{ row[0] }}</strong>
+
+                            </td>
+
+                            <td>
+
+                                {{ row[1] }}
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-primary">
+
+                                    {{ row[2] }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                {{ row[3] }}
+
+                            </td>
+
+                            <td>
+
+                                <span class="badge bg-success">
+
+                                    Registered
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="text-center mt-4">
+
+                <a href="/admin_dashboard"
+                class="btn btn-primary btn-lg">
+
+                    <i class="bi bi-arrow-left-circle-fill"></i>
+
+                    Back to Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
